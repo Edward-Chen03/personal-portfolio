@@ -6,36 +6,15 @@ function App() {
 
   const projects = [
     {
-      name: 'NBA Analytics Dashboard',
+      name: 'TFT Rolldown',
       description: [
-        'Developed a full-stack NBA analytics platform for the 2024–25 season, providing advanced player statistics, interactive visualizations, custom metric analysis, and machine-learning-based performance predictions.'
+        'Built a daily Teamfight Tactics trivia game covering every set, featuring two new games each day, unlimited practice modes, Google sign-in alongside guest play, player stats, streaks, and leaderboards.'
       ],
-      tech: ['React', 'Node.js', 'LightGBM', 'MongoDB'],
-      repoUrl: 'https://github.com/Edward-Chen03/nba.tools',
-      gradient: 'purple-blue',
-      image: `${import.meta.env.BASE_URL}nbatoolslogo.png`
-    },
-    {
-      name: 'Workflow Automation Platform',
-      description: [
-        'Created a scalable full-stack management platform featuring scheduling, resource allocation, automated workflows, secure user authentication, and real-time communication capabilities.'
-      ],
-      tech: ['JWT', 'Socket.IO', 'Cron', 'MongoDB'],
-      repoUrl: 'https://github.com/Edward-Chen03/Mediflow',
+      tech: ['TypeScript', 'React', 'Supabase', 'Python', 'GitHub Actions'],
+      repoUrl: 'https://github.com/Edward-Chen03/tft-trivia',
       gradient: 'green-blue',
-      image: `${import.meta.env.BASE_URL}mediflow.png`
-    },
-    {
-      name: 'Weather Insights Monitor',
-      description: [
-        'Built a full-stack weather analytics platform that delivered real-time forecasts, historical weather comparisons, and interactive dashboards through REST API integration and efficient data caching.'
-      ],
-      tech: ['Flask', 'JavaScript', 'PostgreSQL', 'OpenMeteo'],
-      repoUrl: 'https://github.com/Edward-Chen03/ForecastViewer',
-      gradient: 'blue-blue',
-      image: `${import.meta.env.BASE_URL}forecastviewerlogo.png`
-    },
-
+      image: `${import.meta.env.BASE_URL}tftrolldown.png`
+    }
   ]
 
   const scrollToSection = (sectionId) => {

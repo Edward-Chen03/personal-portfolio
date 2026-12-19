@@ -309,7 +309,8 @@ body {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: minmax(0, 36rem);
+  justify-content: center;
   gap: 2rem;
   width: 100%;
 }
@@ -338,7 +339,7 @@ body {
 }
 
 .project-image {
-  height: 12rem;
+  aspect-ratio: 1200 / 630;
 }
 
 .gradient-purple-blue {
