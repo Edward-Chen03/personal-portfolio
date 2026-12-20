@@ -15,6 +15,16 @@ function App() {
       repoUrl: 'https://github.com/Edward-Chen03/tft-trivia',
       gradient: 'green-blue',
       image: `${import.meta.env.BASE_URL}tftrolldown.png`
+    },
+    {
+      name: 'nba.tools',
+      description: [
+        'Built an NBA analytics platform covering every season since 1993-94, featuring daily automated updates, customizable data visualizations, player comparisons, and probability predictions for a player\'s next game.'
+      ],
+      tech: ['TypeScript', 'Next.js', 'React', 'Turso', 'GitHub Actions'],
+      repoUrl: 'https://github.com/Edward-Chen03/nba.tools',
+      gradient: 'purple-blue',
+      image: `${import.meta.env.BASE_URL}nbatoolslogo.png`
     }
   ]
 
