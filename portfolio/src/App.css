@@ -58,6 +58,20 @@ body {
   gap: 0.25rem;
 }
 
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  color: #111827;
+  cursor: pointer;
+}
+
 .nav-tab {
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
@@ -562,7 +576,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
-  margin-left: 1rem;
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
   text-decoration: none;
@@ -571,6 +584,10 @@ body {
 
 .download-button:hover {
   background-color: #1d4ed8;
+}
+
+.view-resume-link {
+  display: none;
 }
 
 .download-button:disabled {
@@ -676,7 +693,7 @@ body {
   font-weight: 400;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 820px) {
   .about-title {
     font-size: 2.25rem;
   }
@@ -685,14 +702,38 @@ body {
     font-size: 1.125rem;
   }
   
-  .nav-tabs {
-    flex-wrap: wrap;
-    gap: 0.125rem;
+  .nav-content {
+    padding: 0.5rem 0;
   }
-  
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-tabs {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 0.5rem 1rem 1rem;
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+
+  .nav-tabs-open {
+    display: flex;
+  }
+
   .nav-tab {
-    padding: 0.375rem 0.75rem;
-    font-size: 0.875rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 1rem;
+    text-align: left;
   }
   
   .projects-grid {
@@ -717,6 +758,32 @@ body {
     padding: 4rem 0;
   }
 
+  .about-section {
+    padding: 6rem 2rem 4rem;
+  }
+
+  .section-title {
+    margin-bottom: 2rem;
+  }
+
+  /* Mobile browsers don't reliably render embedded PDFs, so link to it instead */
+  .pdf-viewer {
+    display: none;
+  }
+
+  .resume-header {
+    border-bottom: none;
+  }
+
+  .view-resume-link {
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto 0;
+    padding: 0.75rem 1rem;
+    color: #2563eb;
+    font-weight: 600;
+  }
+
   .contact-description {
     font-size: 1.125rem;
   }
@@ -728,7 +795,16 @@ body {
 
 @media (max-width: 480px) {
   .about-section {
-    padding: 5rem 1rem 3rem;
+    padding: 5.5rem 1rem 3rem;
+  }
+
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .avatar {
+    width: 12rem;
+    height: 12rem;
   }
   
   .about-links {

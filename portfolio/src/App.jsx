@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   const [activeSection, setActiveSection] = useState('about')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const projects = [
     {
@@ -26,12 +27,19 @@ function App() {
       })
     }
     setActiveSection(sectionId)
+    setMenuOpen(false)
   }
 
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['about', 'experience', 'projects', 'skills', 'resume', 'contact']
       const scrollPosition = window.scrollY + 100
+
+      // The last section can be too short to ever reach the top of the screen
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        setActiveSection('contact')
+        return
+      }
 
       for (const section of sections) {
         const element = document.getElementById(section)
@@ -58,7 +66,19 @@ function App() {
             <div className="logo">
               Edward Chen
             </div>
-            <div className="nav-tabs">
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="nav-tabs"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+              </svg>
+            </button>
+            <div id="nav-tabs" className={`nav-tabs ${menuOpen ? 'nav-tabs-open' : ''}`}>
               {[
                 { id: 'about', label: 'About' },
                 { id: 'experience', label: 'Experience' },
@@ -266,6 +286,14 @@ function App() {
               >
                 Download PDF Resume
               </a>
+              <a
+                href={`${import.meta.env.BASE_URL}EdwardChen_Resume_portfolio.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="view-resume-link"
+              >
+                View Resume
+              </a>
             </div>
 
             <div className="pdf-viewer">
@@ -296,7 +324,7 @@ function App() {
           </div>
           <div className="contact-info">
             <div className="contact-item">
-              <span className="contact-email">nyc.chen.edward@gmail.com</span>
+              <a href="mailto:nyc.chen.edward@gmail.com" className="contact-email">nyc.chen.edward@gmail.com</a>
             </div>
           </div>
         </div>
